@@ -25,6 +25,7 @@ from config import (
     MOIS_FIN_DEFAUT,
     SAISONS,
     TABLE_CLEANED,
+    TAILLE_CACHE_REQUETES,
     VALEUR_TOUTES,
 )
 from src.utils.database import creer_moteur
@@ -169,7 +170,7 @@ def charger_operations(filtres: Filtres) -> pd.DataFrame:
         return _lire_operations(filtres)
 
 
-@lru_cache(maxsize=16)
+@lru_cache(maxsize=TAILLE_CACHE_REQUETES)
 def _lire_operations(filtres: Filtres) -> pd.DataFrame:
     """Exécute la requête filtrée et type les colonnes de classes."""
     with creer_moteur().connect() as connexion:

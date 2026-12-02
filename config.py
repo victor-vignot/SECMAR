@@ -69,6 +69,11 @@ DISTANCE_INTERIEURE_MAX_KM = 5.0
 # Nombre minimal d'opérations pour afficher une case de tableau croisé.
 EFFECTIF_MINIMAL = 30
 
+# Nombre de sélections gardées en mémoire par le cache des requêtes. Une
+# sélection large pèse environ 150 Mo : au-delà de 3, le serveur en ligne
+# (2 Go de mémoire) risquerait de manquer de mémoire.
+TAILLE_CACHE_REQUETES = 3
+
 # Limite le nombre de points affichés sur la carte.
 MAX_POINTS_CARTE = 20000
 
