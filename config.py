@@ -148,3 +148,16 @@ VALEUR_TOUTES = "toutes"
 # Types d'embarcation par opération, extraits du fichier des flotteurs et
 # versionnés (quelques centaines de Ko) : la base archivée ne les contient pas.
 EMBARCATIONS_PATH = DATA_DIR / "embarcations.csv.xz"
+
+# Page Qualité : première année de la heatmap de complétude par année.
+QUALITE_ANNEE_DEBUT = 2000
+# Comparaison des CROSS sur une même période récente, pour être équitable.
+QUALITE_PERIODE_CROSS_DEBUT = 2019
+# Un CROSS est « en activité » s'il a coordonné au moins ce nombre
+# d'opérations la dernière année complète.
+QUALITE_CROSS_ACTIF_MIN = 50
+# Une année compte comme « cohabitation » si chaque logiciel y a enregistré
+# au moins ce nombre d'opérations.
+QUALITE_COHABITATION_MIN = 500
+# Seuil de complétude jugé satisfaisant pour la position.
+QUALITE_SEUIL_POSITION = 90
