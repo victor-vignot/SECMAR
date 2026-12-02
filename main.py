@@ -45,16 +45,30 @@ def preparer_base() -> None:
 
 
 def creer_application() -> Dash:
-    """Crée l'application Dash, sa page et ses interactions."""
-    # Import après la préparation de la base : la page lit la base.
-    from src.pages.dashboard import (  # pylint: disable=import-outside-toplevel
-        creer_page_dashboard,
-        enregistrer_callbacks,
-    )
+    """Crée l'application Dash : en-tête commun, trois pages et leurs interactions."""
+    # Imports après la préparation de la base : les pages lisent la base.
+    # pylint: disable=import-outside-toplevel
+    from dash import dcc, html
+
+    from src.pages.dashboard import creer_contenu_dashboard, enregistrer_callbacks
+    from src.pages.navigation import creer_entete_navigation, enregistrer_callbacks_navigation
+    from src.pages.prevention import creer_page_prevention, enregistrer_callbacks_prevention
+    from src.pages.qualite import creer_page_qualite
 
     app = Dash(__name__, title="SECMAR — Tableau de bord")
-    app.layout = creer_page_dashboard()
+    app.layout = html.Div(
+        className="page",
+        children=[
+            dcc.Location(id="url"),
+            creer_entete_navigation(),
+            html.Div(id="page-tableau", children=creer_contenu_dashboard()),
+            html.Div(id="page-qualite", hidden=True, children=creer_page_qualite()),
+            html.Div(id="page-prevention", hidden=True, children=creer_page_prevention()),
+        ],
+    )
     enregistrer_callbacks(app)
+    enregistrer_callbacks_navigation(app)
+    enregistrer_callbacks_prevention(app)
     return app
 
 
