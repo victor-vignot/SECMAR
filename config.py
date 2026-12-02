@@ -161,3 +161,17 @@ QUALITE_CROSS_ACTIF_MIN = 50
 QUALITE_COHABITATION_MIN = 500
 # Seuil de complétude jugé satisfaisant pour la position.
 QUALITE_SEUIL_POSITION = 90
+
+# Page Prévention : deux périodes de cinq ans comparées, la seconde finissant
+# à la dernière année complète.
+PREVENTION_APRES = (ANNEE_MAX - 4, ANNEE_MAX)
+PREVENTION_AVANT = (ANNEE_MAX - 9, ANNEE_MAX - 5)
+# Effectifs minimaux en dessous desquels un calcul n'est pas affiché.
+PREVENTION_MIN_POURCENTAGE = 30   # pour afficher une part (%)
+PREVENTION_MIN_COUPLE = 50        # opérations d'un couple zone + événement, 1re période
+PREVENTION_MIN_TENDANCE = 200     # opérations de plaisance d'une zone, 1re période
+# Écart minimal à la tendance pour parler de hausse (en dessous : bruit statistique).
+PREVENTION_EXCES_MIN_PCT = 5
+# Nombre de départements dans le calendrier et de lignes dans le classement.
+PREVENTION_NB_DEPARTEMENTS = 14
+PREVENTION_NB_PRIORITES = 8
