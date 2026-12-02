@@ -142,3 +142,9 @@ RUPTURES_SAISIE = [
 
 # Valeur « tout sélectionner » des listes déroulantes.
 VALEUR_TOUTES = "toutes"
+
+# --- Pages Qualité des données et Prévention (ajoutées après l'évaluation) -------
+
+# Types d'embarcation par opération, extraits du fichier des flotteurs et
+# versionnés (quelques centaines de Ko) : la base archivée ne les contient pas.
+EMBARCATIONS_PATH = DATA_DIR / "embarcations.csv.xz"
