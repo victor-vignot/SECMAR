@@ -69,6 +69,11 @@ DISTANCE_INTERIEURE_MAX_KM = 5.0
 # Nombre minimal d'opérations pour afficher une case de tableau croisé.
 EFFECTIF_MINIMAL = 30
 
+# Nombre de sélections gardées en mémoire par le cache des requêtes. Une
+# sélection large pèse environ 150 Mo : au-delà de 3, le serveur en ligne
+# (2 Go de mémoire) risquerait de manquer de mémoire.
+TAILLE_CACHE_REQUETES = 3
+
 # Limite le nombre de points affichés sur la carte.
 MAX_POINTS_CARTE = 20000
 
@@ -137,3 +142,36 @@ RUPTURES_SAISIE = [
 
 # Valeur « tout sélectionner » des listes déroulantes.
 VALEUR_TOUTES = "toutes"
+
+# --- Pages Qualité des données et Prévention (ajoutées après l'évaluation) -------
+
+# Types d'embarcation par opération, extraits du fichier des flotteurs et
+# versionnés (quelques centaines de Ko) : la base archivée ne les contient pas.
+EMBARCATIONS_PATH = DATA_DIR / "embarcations.csv.xz"
+
+# Page Qualité : première année de la heatmap de complétude par année.
+QUALITE_ANNEE_DEBUT = 2000
+# Comparaison des CROSS sur une même période récente, pour être équitable.
+QUALITE_PERIODE_CROSS_DEBUT = 2019
+# Un CROSS est « en activité » s'il a coordonné au moins ce nombre
+# d'opérations la dernière année complète.
+QUALITE_CROSS_ACTIF_MIN = 50
+# Une année compte comme « cohabitation » si chaque logiciel y a enregistré
+# au moins ce nombre d'opérations.
+QUALITE_COHABITATION_MIN = 500
+# Seuil de complétude jugé satisfaisant pour la position.
+QUALITE_SEUIL_POSITION = 90
+
+# Page Prévention : deux périodes de cinq ans comparées, la seconde finissant
+# à la dernière année complète.
+PREVENTION_APRES = (ANNEE_MAX - 4, ANNEE_MAX)
+PREVENTION_AVANT = (ANNEE_MAX - 9, ANNEE_MAX - 5)
+# Effectifs minimaux en dessous desquels un calcul n'est pas affiché.
+PREVENTION_MIN_POURCENTAGE = 30   # pour afficher une part (%)
+PREVENTION_MIN_COUPLE = 50        # opérations d'un couple zone + événement, 1re période
+PREVENTION_MIN_TENDANCE = 200     # opérations de plaisance d'une zone, 1re période
+# Écart minimal à la tendance pour parler de hausse (en dessous : bruit statistique).
+PREVENTION_EXCES_MIN_PCT = 5
+# Nombre de départements dans le calendrier et de lignes dans le classement.
+PREVENTION_NB_DEPARTEMENTS = 14
+PREVENTION_NB_PRIORITES = 8

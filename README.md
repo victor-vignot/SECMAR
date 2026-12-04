@@ -9,7 +9,13 @@ conséquences, combien de temps et à quelle distance, où, et comment l'activit
 évolue) et, pour chacune, calcule trois messages à retenir qui suivent les
 filtres choisis.
 
+Depuis l'évaluation, deux pages complètent le tableau de bord : **Qualité des
+données** (ce que l'on peut croire, et à partir de quand) et **Prévention**
+(où et quand se concentrent les opérations évitables).
+
 ![Vue générale du tableau de bord](images/dashboard.png)
+
+**Version en ligne :** <https://secmar-224940021910.europe-west1.run.app> (aucune installation nécessaire ; le premier chargement peut prendre quelques secondes).
 
 ---
 
@@ -52,6 +58,7 @@ depuis data.gouv.fr puis nettoyées (quelques minutes, connexion requise).
 uv run python -m src.utils.get_data      # télécharge les CSV absents de data/raw/
 uv run python -m src.utils.clean_data    # reconstruit les tables raw et cleaned + l'archive
 uv run python -m src.utils.inspect_data  # rapport d'inspection des CSV (lecture seule)
+uv run python -m src.utils.embarcations  # types d'embarcation par opération (page Prévention)
 ```
 
 Pour forcer un nouveau téléchargement, supprimer d'abord les CSV de `data/raw/`.
@@ -75,6 +82,24 @@ Pour forcer un nouveau téléchargement, supprimer d'abord les CSV de `data/raw/
   détail et les effectifs.
 - **Bulles animées** (onglet Évolution) : appuyer sur ▶ ou faire glisser le
   curseur des années ; chaque bulle est une famille d'événements.
+
+### Pages Qualité des données et Prévention
+
+La barre en haut à droite passe d'une page à l'autre (adresses `/`, `/qualite`
+et `/prevention`). Un bouton **i** déplie la définition d'un terme.
+
+- **Qualité des données** : quatre contrôles (complétude, validité, cohérence,
+  fraîcheur), complétude de chaque champ année par année, effets du passage du
+  logiciel SECMARweb à SEAMIS (comparés sur les mêmes années), complétude par
+  CROSS en activité sur une même période, et précautions de lecture.
+- **Prévention** : plaisance et loisirs nautiques en métropole, sur les dix
+  dernières années complètes. Quatre événements évitables (avarie de
+  propulsion, rupture de mouillage, échouement, hélice engagée), filtrables par
+  événement, embarcation et façade. Calendrier département × mois (en volumes
+  ou en part de l'année), classement des couples zone + événement en hausse
+  **au-delà de la tendance de la plaisance de leur zone**, et fiche par zone.
+  Une part ou une tendance n'est calculée qu'au-delà d'un effectif minimal
+  (seuils dans `config.py`) ; sinon la page affiche « — ».
 
 ### Vidéo de démonstration
 
@@ -211,7 +236,13 @@ flowchart TD
 | `src/pages/dashboard.py` | Mise en page et callbacks |
 | `assets/style.css` | Apparence de la page (charte « Signalétique portuaire »), chargée automatiquement par Dash |
 | `assets/logo.svg`, `assets/fonts/` | Pictogramme (bouée, dessin original) et polices libres embarquées |
-| `tests/` | Tests unitaires (pytest), sur un échantillon synthétique de 2 000 opérations |
+| `src/utils/qualite.py` | Agrégats SQL et calculs de la page Qualité des données |
+| `src/utils/prevention.py` | Filtres, garde-fous et calculs de la page Prévention |
+| `src/utils/embarcations.py` | Résumé des flotteurs par opération (`data/embarcations.csv.xz`, versionné) |
+| `src/components/grilles.py`, `info.py` | Cartes de chaleur en HTML, bulles « i » |
+| `src/pages/navigation.py` | En-tête commun, navigation entre les trois pages |
+| `src/pages/qualite.py`, `prevention.py` | Mise en page (et callbacks) des deux pages |
+| `tests/` | Tests unitaires (pytest), sur un échantillon synthétique de 2 000 opérations ; la page Prévention est testée sur toutes les combinaisons de filtres |
 
 ### Ajouter un graphique
 
@@ -444,6 +475,17 @@ suivre. Ses grandes étapes ont été définies avec l'aide d'un assistant d'IA
 66. README, filtres, technologies, indicateur et nouveau graphique
 67. Lien de la vidéo de démonstration
 68. Nouvelle capture d'écran du tableau de bord
+
+### Après l'évaluation
+69. Mise en ligne (gunicorn, Docker, Google Cloud Run)
+70. Réactivité des filtres : requête unique et compression
+71. Cache des requêtes limité à trois sélections
+72. Types d'embarcation par opération
+73. Composants communs : grilles colorées, bulles « i », styles
+74. Page Qualité des données
+75. Page Prévention, garde-fous testés sur toutes les combinaisons de filtres
+76. Navigation entre les trois pages
+77. README, pages Qualité des données et Prévention
 
 ---
 

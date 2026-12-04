@@ -3,6 +3,7 @@
 import pandas as pd
 import plotly.graph_objects as go
 from dash import Dash, Input, Output, dcc, html
+from dash.development.base_component import Component
 
 from src.components.carte import creer_carte, creer_section_carte, decrire_positions
 from src.components.filters import creer_panneau_filtres
@@ -40,10 +41,10 @@ def lire_filtres(
     )
 
 
-def creer_entete() -> html.Header:
-    """Construit l'en-tête de la page."""
+def creer_entete(navigation: html.Nav | None = None) -> html.Header:
+    """Construit l'en-tête de la page, avec éventuellement la navigation entre pages."""
     return html.Header(
-        className="entete",
+        className="entete entete--navigation" if navigation else "entete",
         children=[
             html.Img(src="/assets/logo.svg", alt="", className="entete-logo"),
             html.Div(
@@ -56,6 +57,7 @@ def creer_entete() -> html.Header:
                     ),
                 ],
             ),
+            navigation,
         ],
     )
 
@@ -119,22 +121,23 @@ def creer_pied_page() -> html.Footer:
     )
 
 
-def creer_page_dashboard() -> html.Div:
-    """Construit la page complète (appelée une fois au lancement)."""
+def creer_contenu_dashboard() -> list[Component]:
+    """Les sections du tableau de bord, sans l'en-tête (partagé entre les pages)."""
     cross, familles = charger_options_filtres()
     # Préchargement de la vue par défaut : le premier affichage est immédiat.
     charger_operations(Filtres())
-    return html.Div(
-        className="page",
-        children=[
-            creer_entete(),
-            creer_panneau_filtres(cross, familles),
-            creer_section_kpi(),
-            creer_section_carte(),
-            creer_section_analyses(),
-            creer_pied_page(),
-        ],
-    )
+    return [
+        creer_panneau_filtres(cross, familles),
+        creer_section_kpi(),
+        creer_section_carte(),
+        creer_section_analyses(),
+        creer_pied_page(),
+    ]
+
+
+def creer_page_dashboard() -> html.Div:
+    """Construit la page complète (appelée une fois au lancement)."""
+    return html.Div(className="page", children=[creer_entete(), *creer_contenu_dashboard()])
 
 
 def construire_bloc_graphique(graphique: Graphique, donnees: pd.DataFrame) -> html.Div:
